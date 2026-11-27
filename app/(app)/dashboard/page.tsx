@@ -13,6 +13,7 @@ import { useBarbershop } from '@/hooks/use-barbershop'
 import { formatDayLong, todayKey } from '@/lib/dates'
 import { formatCurrency } from '@/lib/format'
 import type { ApiAppointment } from '@/types/api'
+import { NewAppointmentButton } from '@/components/new-appointment-dialog'
 
 function greeting() {
   const hour = new Date().getHours()
@@ -53,9 +54,9 @@ export default function DashboardPage() {
     <div className="mx-auto flex max-w-7xl flex-col gap-8">
       <PageHeader
         title={greeting()}
-        description={
-          barbershop ? `Aqui está o resumo de hoje na ${barbershop.name}.` : 'Aqui está o resumo de hoje.'
-        }
+        description={barbershop ? `Aqui está o resumo de hoje na ${barbershop.name}.` : 'Aqui está o resumo de hoje.'
+}
+        action={<NewAppointmentButton />}
       />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

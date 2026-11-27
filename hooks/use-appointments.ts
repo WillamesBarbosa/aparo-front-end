@@ -3,8 +3,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { appointmentsService } from '@/services/appointment-service'
-import type { AppointmentStatus } from '@/types/api'
-
+import type { AppointmentStatus, CreateAppointmentRequest } from '@/types/api'
+import { publicKey } from '@/hooks/use-public-booking'
 // Prefixo comum de todas as queries de agendamento. Exportado pra poder ser
 // reaproveitado na invalidação.
 export const appointmentsKey = ['appointments'] as const
@@ -30,5 +30,21 @@ export function useUpdateAppointmentStatus() {
       appointmentsService.updateStatus(id, status),
     // Invalida o prefixo ['appointments']: atualiza a agenda do dia e a da semana
     onSuccess: () => queryClient.invalidateQueries({ queryKey: appointmentsKey }),
+  })
+}
+
+export function useCreateAppointment() {
+  const queryClient = useQueryClient()
+  // Atualiza a agenda e também os horários livres (o horário agendado deixou de estar livre)
+  const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: appointmentsKey })
+    queryClient.invalidateQueries({ queryKey: publicKey })
+  }
+
+  return useMutation({
+    mutationFn: (payload: CreateAppointmentRequest) => appointmentsService.create(payload),
+    onSuccess: refresh,
+    // 409: o horário foi ocupado por outro agendamento enquanto o modal estava aberto
+    onError: refresh,
   })
 }

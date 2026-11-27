@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api-client'
-import type { ApiAppointment, AppointmentStatus } from '@/types/api'
+import type { ApiAppointment, AppointmentStatus, CreateAppointmentRequest } from '@/types/api'
 
 export const appointmentsService = {
   // `date` no formato "YYYY-MM-DD"
@@ -8,4 +8,6 @@ export const appointmentsService = {
   listWeek: (from: string) => apiClient.get<ApiAppointment[]>(`/appointments/week?from=${from}`),
   updateStatus: (id: string, status: AppointmentStatus) =>
     apiClient.patch<ApiAppointment>(`/appointments/${id}/status`, { status }),
+  create: (payload: CreateAppointmentRequest) =>
+  apiClient.post<ApiAppointment>('/appointments', payload),
 }

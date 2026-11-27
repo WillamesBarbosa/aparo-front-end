@@ -121,3 +121,11 @@ export interface PublicAppointmentRequest {
   customerPhone: string
   date: string
 }
+
+// POST /appointments (barbeiro): a barbearia vem do token. Enviar barbershopId dá 400.
+export interface CreateAppointmentRequest {
+  serviceId: string
+  customerName: string
+  customerPhone: string
+  date: string
+}
