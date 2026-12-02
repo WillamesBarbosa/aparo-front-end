@@ -14,7 +14,7 @@ import {
 } from '@/hooks/use-public-booking'
 import { ApiError } from '@/lib/api-client'
 import { buildAppointmentDate, formatDayLong } from '@/lib/dates'
-import { formatCurrency } from '@/lib/format'
+import { formatCurrency, formatPhone } from '@/lib/format'
 
 export default function PublicBookingPage() {
   const { barbershopId } = useParams<{ barbershopId: string }>()
@@ -108,6 +108,17 @@ export default function PublicBookingPage() {
           <p className="text-sm text-muted-foreground">
             A barbearia vai confirmar o seu horário em breve.
           </p>
+          {shop.phone && (
+          <p className="text-sm text-muted-foreground">
+            Precisa remarcar ou cancelar? Fale com a barbearia:{' '}
+            <a
+              href={`tel:${shop.phone.replace(/\D/g, '')}`}
+              className="font-medium text-primary hover:underline"
+            >
+              {formatPhone(shop.phone)}
+            </a>
+          </p>
+          )}
           <Button variant="outline" onClick={resetAll}>
             Fazer outro agendamento
           </Button>

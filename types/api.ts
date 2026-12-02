@@ -110,7 +110,8 @@ export type ApiPublicService = Pick<ApiService, 'id' | 'name' | 'price' | 'durat
 
 // Resposta de GET /services/:barbershopId (somente serviços ativos)
 export interface ApiPublicBarbershop {
-  barbershop: { name: string }
+  // `phone` ainda precisa ser incluído pelo backend nesta rota
+  barbershop: { name: string; phone?: string }
   services: ApiPublicService[]
 }
 

@@ -4,9 +4,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 
 import { authService } from '@/services/auth-service'
-import { clearTokens, setTokens } from '@/lib/auth-storage'
+import { clearTokens, getRefreshToken,setTokens } from '@/lib/auth-storage'
 import type { LoginRequest, RegisterRequest } from '@/types/api'
-
 export function useLogin() {
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -41,6 +40,12 @@ export function useLogout() {
   const queryClient = useQueryClient()
 
   return () => {
+    // Avisa o backend para invalidar o refresh token. Não esperamos a resposta:
+    // se falhar (sem rede, por exemplo), o usuário sai deste navegador do mesmo jeito.
+    // Precisa vir ANTES do clearTokens, que apaga o token que estamos enviando.
+    const refreshToken = getRefreshToken()
+    if (refreshToken) authService.logout(refreshToken).catch(() => {})
+
     clearTokens()
     // Sem isso, quem entrar em seguida neste navegador veria dados em cache da conta anterior
     queryClient.clear()
