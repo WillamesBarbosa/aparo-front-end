@@ -2,25 +2,20 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { CalendarDays, LogOut, CircleHelp, Clock3, FileBarChart, LayoutDashboard, Menu, MoreHorizontal, Scissors, Settings, Users, UserRound, X, CalendarClock } from 'lucide-react'
+import { CalendarDays, LogOut, CircleHelp, LayoutDashboard, Menu, MoreHorizontal, Scissors, Settings, X, CalendarClock } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
 import { useLogout } from '@/hooks/use-auth'
 import { useBarbershop } from '@/hooks/use-barbershop'
 
 const navItems = [
   { href: '/dashboard', label: 'Visão geral', icon: LayoutDashboard },
   { href: '/agenda', label: 'Agenda', icon: CalendarDays },
-  { href: '/agendamentos', label: 'Agendamentos', icon: Clock3 },
-  { href: '/clientes', label: 'Clientes', icon: Users },
   { href: '/servicos', label: 'Serviços', icon: Scissors },
   { href: '/horarios', label: 'Horários', icon: CalendarClock },
-  { href: '/profissionais', label: 'Profissionais', icon: UserRound },
-  { href: '/relatorios', label: 'Relatórios', icon: FileBarChart },
 ]
 
-const extraTitles: Record<string, string> = { '/horarios': 'Horários', '/configuracoes': 'Configurações' }
+const extraTitles: Record<string, string> = {'/configuracoes': 'Configurações' }
 
 // Título do cabeçalho a partir da rota atual
 function usePageTitle() {
