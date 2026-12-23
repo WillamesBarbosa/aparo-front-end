@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320" fill="none">
+  <defs>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A00" />
+      <stop offset="50%" stop-color="#FF6500" />
+      <stop offset="100%" stop-color="#E64600" />
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="45%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+  </defs>
+
+  
+  <g transform="translate(80, 12) scale(1.15)">
+    
+    <path d="M56 26 L104 16 L88 94 L118 76 L104 98 L82 112 L78 130 L166 130 L154 164 L40 164 L54 102 L44 108 L56 26 Z" fill="url(#silverGrad)" />
+    
+    <path d="M62 32 L96 25 L80 96 L52 110 Z" fill="url(#orangeGrad)" />
+    <path d="M52 134 L156 134 L148 158 L46 158 Z" fill="url(#orangeGrad)" />
+
+    
+    <path d="M18 118 L188 18 L142 74 L168 68 L112 106 L132 100 L66 134 L88 114 L32 146 Z" fill="url(#silverGrad)" />
+    
+    <path d="M28 114 L180 26 L136 66 L74 98 Z" fill="url(#orangeGrad)" />
+    
+    <path d="M126 78 L160 72 L120 96 Z" fill="url(#orangeGrad)" />
+    
+    <path d="M12 152 L98 98 L84 118 L34 152 Z" fill="url(#orangeGrad)" />
+  </g>
+
+  
+  <text x="200" y="272" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, sans-serif" font-weight="800" font-size="60" letter-spacing="6" fill="#161C24">LIGERO</text>
+</svg>
