@@ -6,3 +6,17 @@
 :root { color-scheme: light; --background: #fafaf9; --foreground: #18181b; --card: #ffffff; --card-foreground: #18181b; --popover: #ffffff; --popover-foreground: #18181b; --primary: #f97316; --primary-foreground: #ffffff; --secondary: #f4f4f5; --secondary-foreground: #27272a; --muted: #f4f4f5; --muted-foreground: #71717a; --accent: #fff7ed; --accent-foreground: #9a3412; --destructive: #b91c1c; --border: #e4e4e7; --input: #e4e4e7; --ring: #f97316; --radius: .625rem; --sidebar: #18181b; --sidebar-foreground: #fafafa; --sidebar-primary: #f97316; --sidebar-primary-foreground: #fff; --sidebar-accent: #27272a; --sidebar-accent-foreground: #fff; --sidebar-border: #3f3f46; --sidebar-ring: #f97316; }
 .dark { color-scheme: dark; --background: #18181b; --foreground: #fafafa; --card: #27272a; --card-foreground: #fafafa; --popover: #27272a; --popover-foreground: #fafafa; --primary: #fb923c; --primary-foreground: #18181b; --secondary: #3f3f46; --secondary-foreground: #fafafa; --muted: #27272a; --muted-foreground: #a1a1aa; --accent: #431407; --accent-foreground: #fed7aa; --destructive: #ef4444; --border: #3f3f46; --input: #3f3f46; --ring: #fb923c; --sidebar: #09090b; --sidebar-foreground: #fafafa; --sidebar-primary: #fb923c; --sidebar-primary-foreground: #18181b; --sidebar-accent: #27272a; --sidebar-accent-foreground: #fafafa; --sidebar-border: #3f3f46; --sidebar-ring: #fb923c; }
 @layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; font-family: Arial, Helvetica, sans-serif; } }
+
+/* ---- Tela de carregamento (components/loading-screen.tsx) ---- */
+@keyframes ligero-glow-pulse { 0%, 100% { opacity: .35; transform: scale(.92); } 50% { opacity: .65; transform: scale(1.12); } }
+@keyframes ligero-spin { to { transform: rotate(360deg); } }
+@keyframes ligero-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.03); } }
+@keyframes ligero-shimmer { 0% { transform: translateX(-120%); } 100% { transform: translateX(260%); } }
+.animate-ligero-glow { animation: ligero-glow-pulse 2.8s ease-in-out infinite; }
+.animate-ligero-spin { animation: ligero-spin 1.35s cubic-bezier(.55, .15, .45, .85) infinite; }
+.animate-ligero-float { animation: ligero-float 2.6s ease-in-out infinite; }
+.animate-ligero-shimmer { animation: ligero-shimmer 1.5s cubic-bezier(.4, 0, .2, 1) infinite; }
+/* Quem pede menos movimento no sistema vê a tela parada */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ligero-glow, .animate-ligero-spin, .animate-ligero-float, .animate-ligero-shimmer { animation: none; }
+}
