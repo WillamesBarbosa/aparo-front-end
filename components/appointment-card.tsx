@@ -1,10 +1,14 @@
 'use client'
 
+import { MessageCircle } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
 import { useUpdateAppointmentStatus } from '@/hooks/use-appointments'
+import { useBarbershop } from '@/hooks/use-barbershop'
 import { ApiError } from '@/lib/api-client'
 import { formatAppointmentTime } from '@/lib/dates'
 import { formatCurrency, formatPhone } from '@/lib/format'
+import { buildAppointmentMessage, buildWhatsAppUrl } from '@/lib/whatsapp'
 import type { ApiAppointment, AppointmentStatus } from '@/types/api'
 
 const STATUS_LABEL: Record<AppointmentStatus, string> = {
@@ -28,6 +32,8 @@ interface AppointmentCardProps {
 
 export function AppointmentCard({ appointment, onCancel }: AppointmentCardProps) {
   const updateStatus = useUpdateAppointmentStatus()
+  // Já está em cache (menu, dashboard): não gera requisição extra por cartão
+  const { data: barbershop } = useBarbershop()
   const { status, service, customer } = appointment
 
   const changeStatus = (next: AppointmentStatus) => {
@@ -35,6 +41,16 @@ export function AppointmentCard({ appointment, onCancel }: AppointmentCardProps)
   }
 
   const isCancelled = status === 'CANCELLED'
+
+  const whatsappUrl = buildWhatsAppUrl(
+    customer.phone,
+    buildAppointmentMessage({
+      customerName: customer.name,
+      barbershopName: barbershop?.name ?? 'barbearia',
+      date: appointment.date,
+      status,
+    }),
+  )
 
   return (
     <li className="rounded-[14px] border bg-card p-4">
@@ -61,7 +77,17 @@ export function AppointmentCard({ appointment, onCancel }: AppointmentCardProps)
 
       {/* Só mostra as ações que o backend aceita para o status atual */}
       {(status === 'PENDING' || status === 'CONFIRMED') && (
-        <div className="mt-3 flex justify-end gap-2">
+        <div className="mt-3 flex flex-wrap justify-end gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            render={<a href={whatsappUrl} target="_blank" rel="noopener noreferrer" />}
+            nativeButton={false}
+            aria-label={`Chamar ${customer.name} no WhatsApp`}
+          >
+            <MessageCircle />
+            WhatsApp
+          </Button>
           <Button
             variant="outline"
             size="sm"
