@@ -5,7 +5,7 @@ import type { MetadataRoute } from 'next'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Ligeiro',
+    name: 'Ligero',
     short_name: 'Ligeiro',
     description: 'Agendamento e gestão para barbearias.',
     lang: 'pt-BR',
