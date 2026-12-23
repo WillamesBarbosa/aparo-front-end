@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useLogout } from '@/hooks/use-auth'
 import { useBarbershop } from '@/hooks/use-barbershop'
+import { Logo as BrandLogo } from '@/components/logo'
 
 const navItems = [
   { href: '/dashboard', label: 'Visão geral', icon: LayoutDashboard },
@@ -59,7 +60,13 @@ function SidebarUser() {
   )
 }
 
-function Logo() { return <Link href="/dashboard" className="flex items-center gap-3 text-white"><span className="flex size-9 items-center justify-center rounded-xl bg-primary font-black text-lg text-primary-foreground">A</span><span className="text-xl font-semibold tracking-tight">aparo</span></Link> }
+function Logo() {
+  return (
+    <Link href="/dashboard" className="text-white">
+      <BrandLogo />
+    </Link>
+  )
+}
 
 export function AppSidebar() {
   const pathname = usePathname()

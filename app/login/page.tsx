@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useLogin } from '@/hooks/use-auth'
 import { ApiError } from '@/lib/api-client'
+import { Logo } from '@/components/logo'
 
 const loginSchema = z.object({
   email: z.string().min(1, 'Informe o e-mail').email('E-mail inválido'),
@@ -33,13 +34,9 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/30 p-6">
       <div className="w-full max-w-sm rounded-xl border bg-card p-8 shadow-sm">
-        <div className="mb-8 flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary font-black text-lg text-primary-foreground">
-            A
-          </span>
-          <span className="text-xl font-semibold">aparo</span>
+        <div className="mb-8">
+          <Logo />
         </div>
-
         <h1 className="text-2xl font-semibold">Bem-vindo de volta</h1>
         <p className="mt-2 text-sm text-muted-foreground">Entre para gerenciar sua barbearia.</p>
 
