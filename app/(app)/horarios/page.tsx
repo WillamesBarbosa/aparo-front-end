@@ -9,6 +9,7 @@ import { useSaveSchedule, useSchedules } from '@/hooks/use-schedules'
 import { DAYS_OF_WEEK } from '@/lib/days'
 import { ApiError } from '@/lib/api-client'
 import type { ApiSchedule } from '@/types/api'
+import { LoadingScreen } from '@/components/loading-screen'
 
 const DEFAULT_OPEN = '09:00'
 const DEFAULT_CLOSE = '18:00'
@@ -109,7 +110,7 @@ export default function HorariosPage() {
   const { data: schedules, isPending, isError, error } = useSchedules()
 
   if (isPending) {
-    return <p className="text-sm text-muted-foreground">Carregando horários...</p>
+    return <LoadingScreen messages={['Carregando horários...']} />
   }
 
   if (isError) {

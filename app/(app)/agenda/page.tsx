@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { useAppointmentsByDay, useAppointmentsWeek } from '@/hooks/use-appointments'
 import { formatDayLong, nextDayKeys, todayKey } from '@/lib/dates'
 import type { ApiAppointment } from '@/types/api'
+import { LoadingScreen } from '@/components/loading-screen'
 
 type View = 'today' | 'week'
 
@@ -19,7 +20,8 @@ interface ListProps {
 function TodayList({ onCancel }: ListProps) {
   const { data: appointments, isPending, isError, error } = useAppointmentsByDay(todayKey())
 
-  if (isPending) return <p className="text-sm text-muted-foreground">Carregando agenda...</p>
+  if (isPending) return <LoadingScreen messages={['Carregando agenda...']} />
+  
   if (isError) {
     return (
       <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">

@@ -17,6 +17,7 @@ import { Switch } from '@/components/ui/switch'
 import { useServices, useUpdateServices } from '@/hooks/use-services'
 import { formatCurrency } from '@/lib/format'
 import type { ApiService } from '@/types/api'
+import { LoadingScreen } from '@/components/loading-screen'
 
 interface ServicesListProps {
   onEdit: (service: ApiService) => void
@@ -90,7 +91,7 @@ function ServicesList({ onEdit, onDelete }: ServicesListProps) {
   const { data: services, isPending, isError, error } = useServices()
 
   if (isPending) {
-    return <p className="text-sm text-muted-foreground">Carregando serviços...</p>
+    return <LoadingScreen messages={['Carregando serviços...']} />
   }
 
   if (isError) {
