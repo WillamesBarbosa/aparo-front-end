@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'Agendamento e gestão para barbearias modernas.',
   generator: 'Ligeiro',
   // iOS: abre em tela cheia quando instalado na tela inicial e define o nome do ícone
-  appleWebApp: { capable: true, title: 'Ligeiro', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Ligero', statusBarStyle: 'default' },
   // Tag antiga do iOS, para versões que ainda não leem só o manifest
   other: { 'apple-mobile-web-app-capable': 'yes' },
 }
