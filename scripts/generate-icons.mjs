@@ -10,7 +10,7 @@
 import { mkdir } from 'node:fs/promises'
 import sharp from 'sharp'
 
-const SOURCE = 'public/brand/icon-source.svg'
+const SOURCE = 'public/brand/icon.svg'
 const BACKGROUND = '#F97316'
 
 await mkdir('public/icons', { recursive: true })
