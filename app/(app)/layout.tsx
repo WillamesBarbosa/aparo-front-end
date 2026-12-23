@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 
 import { AppHeader, AppSidebar, MobileBottomNav } from '@/components/shared'
 import { isAuthenticated } from '@/lib/auth-storage'
+import { LoadingScreen } from '@/components/loading-screen'
 
 export default function AppLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const router = useRouter()
@@ -19,7 +20,7 @@ export default function AppLayout({ children }: Readonly<{ children: React.React
     setAuthorized(true)
   }, [router])
 
-  if (!authorized) return null
+if (!authorized) return <LoadingScreen />
 
   return (
     <div className="flex min-h-screen bg-background">

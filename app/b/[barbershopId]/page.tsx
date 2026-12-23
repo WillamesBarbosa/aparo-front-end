@@ -15,6 +15,7 @@ import {
 import { ApiError } from '@/lib/api-client'
 import { buildAppointmentDate, formatDayLong } from '@/lib/dates'
 import { formatCurrency, formatPhone } from '@/lib/format'
+import { LoadingScreen } from '@/components/loading-screen'
 
 export default function PublicBookingPage() {
   const { barbershopId } = useParams<{ barbershopId: string }>()
@@ -30,7 +31,7 @@ export default function PublicBookingPage() {
   const createAppointment = useCreatePublicAppointment()
 
   if (barbershop.isPending) {
-    return <main className="p-6 text-sm text-muted-foreground">Carregando...</main>
+    return <LoadingScreen messages={['Carregando serviços...', 'Quase pronto...']} />
   }
 
   if (barbershop.isError) {
